@@ -1,26 +1,191 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0d1b17;
+  --foreground: #f5efe6;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-jakarta);
+  --font-serif: var(--font-fraunces);
+  --font-chalk: var(--font-caveat);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0d1b17;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(107, 143, 113, 0.2), transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(200, 109, 68, 0.18), transparent 45%),
+    linear-gradient(180deg, #0d1b17 0%, #0f201b 48%, #0a1411 100%);
+  background-attachment: fixed;
+  color: #f5efe6;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Hide scrollbars on mobile horizontal snap carousels */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle chalkboard dust & matte slate texture */
+.chalkboard-surface {
+  background-color: #1b1918;
+  background-image:
+    radial-gradient(rgba(245, 239, 230, 0.045) 1px, transparent 0),
+    radial-gradient(circle at 20% 20%, rgba(232, 155, 147, 0.06), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(239, 224, 157, 0.05), transparent 50%);
+  background-size: 24px 24px, 100% 100%, 100% 100%;
+}
+
+.chalk-glow-pink {
+  text-shadow: 0 0 18px rgba(232, 155, 147, 0.25);
+}
+
+.chalk-glow-yellow {
+  text-shadow: 0 0 18px rgba(239, 224, 157, 0.22);
+}
+
+.chalk-glow-white {
+  text-shadow: 0 0 18px rgba(245, 239, 230, 0.2);
+}
+
+/* Coffee & chai rising steam wisps */
+@keyframes steam-rise-left {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) translateX(0px) scaleX(0.85) scaleY(0.75);
+  }
+  25% {
+    opacity: 0.72;
+  }
+  55% {
+    opacity: 0.55;
+    transform: translateY(-16px) translateX(-5px) scaleX(1.08) scaleY(1.05);
+  }
+  80% {
+    opacity: 0.25;
+    transform: translateY(-30px) translateX(4px) scaleX(1.22) scaleY(1.18);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-42px) translateX(-2px) scaleX(1.35) scaleY(1.25);
+  }
+}
+
+@keyframes steam-rise-right {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) translateX(0px) scaleX(0.85) scaleY(0.75);
+  }
+  25% {
+    opacity: 0.68;
+  }
+  55% {
+    opacity: 0.5;
+    transform: translateY(-18px) translateX(6px) scaleX(1.1) scaleY(1.08);
+  }
+  80% {
+    opacity: 0.22;
+    transform: translateY(-32px) translateX(-4px) scaleX(1.25) scaleY(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-44px) translateX(3px) scaleX(1.38) scaleY(1.28);
+  }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes glow-breathe {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes gradient-pan {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-steam-1 {
+  animation: steam-rise-left 3.2s ease-in-out infinite;
+}
+
+.animate-steam-2 {
+  animation: steam-rise-right 3.6s ease-in-out 0.9s infinite;
+}
+
+.animate-steam-3 {
+  animation: steam-rise-left 3.9s ease-in-out 1.8s infinite;
+}
+
+.animate-hero-up {
+  animation: hero-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 5.5s ease-in-out infinite;
+}
+
+.animate-glow-breathe {
+  animation: glow-breathe 6s ease-in-out infinite;
+}
+
+.animate-gradient-pan {
+  background-size: 200% 200%;
+  animation: gradient-pan 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-steam-1,
+  .animate-steam-2,
+  .animate-steam-3,
+  .animate-hero-up,
+  .animate-float-gentle,
+  .animate-glow-breathe,
+  .animate-gradient-pan {
+    animation: none !important;
+  }
 }
